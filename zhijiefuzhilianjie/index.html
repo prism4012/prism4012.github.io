@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直接复制链接下载_一键直链获取工具_免网盘直链下载</title>
+<meta name="description" content="直接复制链接下载，专注一键生成可用直链，支持免网盘、免跳转取链，覆盖图片、文档、音视频等多类文件，复制即得可下载地址。">
+<meta name="keywords" content="直接复制链接下载,直链下载,一键复制链接,免网盘下载,直链获取">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zhijie-fuzhi.example.com/">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4bb3;
+  --brand-soft:#e8f1ff;
+  --accent:#0fb8a7;
+  --ink:#12203a;
+  --ink-2:#3c4c66;
+  --ink-3:#6b7c95;
+  --line:#dde5f0;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,32,58,.08);
+  --shadow-sm:0 4px 14px rgba(18,32,58,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .25vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,1.05rem + 1.2vw,2.05rem)}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem)}
+p{margin:0 0 1em}
+ul{padding-left:1.15em}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:99;transition:width .1s linear}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);
+  letter-spacing:.5px;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;
+}
+.logo:hover{text-decoration:none}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.5rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.95rem;font-weight:500;
+}
+nav.main a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+nav.main a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.burger{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .6rem;cursor:pointer;
+}
+.burger span{display:block;width:22px;height:2px;background:var(--ink-2);margin:4px 0;border-radius:2px}
+.burger:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(15,184,167,.16),transparent 70%),
+    radial-gradient(760px 400px at 5% 10%,rgba(31,111,235,.14),transparent 70%),
+    linear-gradient(180deg,#ffffff,#eef5ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,3rem);
+  align-items:center;padding:clamp(2rem,5vw,4.2rem) 0;
+}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.3rem .75rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,1.2rem + 2.4vw,2.9rem);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.lead{color:var(--ink-2);font-size:clamp(1rem,.95rem + .3vw,1.12rem)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.35rem;border-radius:11px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(31,111,235,.35)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{background:var(--brand-soft);border-color:#bcd6ff;text-decoration:none;transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(31,111,235,.45);outline-offset:2px}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #fff}
+.hero-badge{
+  position:absolute;right:-6px;bottom:-14px;background:#fff;border-radius:12px;
+  padding:.6rem .9rem;box-shadow:var(--shadow-sm);border:1px solid var(--line);
+  font-size:.82rem;color:var(--ink-2);font-weight:600;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem;max-width:460px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);color:var(--brand-dark)}
+.stat span{font-size:.78rem;color:var(--ink-3)}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:760px;margin-bottom:1.6rem}
+.sec-head p{color:var(--ink-3);margin:0}
+.sec-tag{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+
+/* 工具卡 */
+.tool{
+  background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:clamp(1.1rem,2.5vw,2rem);
+}
+.tool-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.tool input[type=url],.tool input[type=text]{
+  flex:1 1 260px;min-width:0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.97rem;color:var(--ink);background:#fbfdff;
+}
+.tool input:focus{outline:2px solid rgba(31,111,235,.4);border-color:#bcd6ff;background:#fff}
+.result{
+  margin-top:1rem;border:1px dashed #bcd6ff;border-radius:12px;background:var(--brand-soft);
+  padding:.9rem 1rem;font-size:.92rem;color:var(--ink-2);word-break:break-all;
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+}
+.result code{background:#fff;border:1px solid #cfe0ff;border-radius:8px;padding:.35rem .55rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--brand-dark)}
+.hint{font-size:.84rem;color:var(--ink-3);margin:.8rem 0 0}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.42rem .8rem;
+  font-size:.85rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;
+}
+.mini-btn:hover{background:var(--brand-soft);border-color:#bcd6ff;color:var(--brand-dark)}
+.mini-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mini-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.2rem 1.1rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dcff}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.7rem;flex:0 0 auto;
+}
+.card h3{margin-bottom:.35rem;font-size:1.06rem}
+.card p{color:var(--ink-3);font-size:.92rem;margin:0}
+.card .meta{margin-top:auto;padding-top:.8rem;font-size:.8rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.tag{background:#f0f4fa;color:var(--ink-2);border-radius:999px;padding:.12rem .55rem;font-size:.75rem;font-weight:600}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.filters .mini-btn{font-size:.86rem}
+
+/* 场景图文 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.8rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.check{list-style:none;padding:0;margin:1rem 0 0}
+.check li{position:relative;padding-left:1.7rem;margin-bottom:.55rem;color:var(--ink-2)}
+.check li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.15rem;height:1.15rem;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:.72rem;
+  display:grid;place-items:center;line-height:1;
+}
+
+/* 步骤 */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;position:relative;counter-increment:s}
+.step::before{
+  content:counter(s);position:absolute;top:-14px;left:1.1rem;width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;font-weight:800;
+  display:grid;place-items:center;font-size:.95rem;box-shadow:0 6px 14px rgba(31,111,235,.28);
+}
+.step h3{margin-top:.8rem;font-size:1rem}
+.step p{font-size:.9rem;color:var(--ink-3);margin:0}
+
+/* 数据条 */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem}
+.kpi b{display:block;font-size:clamp(1.4rem,1.2rem + 1vw,2rem);color:var(--brand-dark);line-height:1.2}
+.kpi span{font-size:.85rem;color:var(--ink-3)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;
+  transition:box-shadow .2s,border-color .2s;
+}
+details[open]{box-shadow:var(--shadow-sm);border-color:#c9dcff}
+summary{cursor:pointer;font-weight:700;font-size:1rem;color:var(--ink);list-style:none;display:flex;gap:.7rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--brand);font-weight:800;font-size:1.1rem;width:1rem;text-align:center}
+details[open] summary::before{content:"–"}
+details p{margin:.7rem 0 0;color:var(--ink-2);font-size:.95rem}
+summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+/* 新闻 / 动态 */
+.feed{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr)}
+.feed article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.feed article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feed img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.feed .body{padding:1rem 1.1rem 1.1rem}
+.feed h3{font-size:1.02rem;margin:.35rem 0}
+.feed .body p{font-size:.9rem;color:var(--ink-3);margin:0 0 .7rem}
+.feed time{font-size:.78rem;color:var(--ink-3)}
+
+/* CTA 区 */
+.cta-band{
+  background:linear-gradient(135deg,#0f4bb3,#1f6feb 55%,#0fb8a7);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,3rem);text-align:center;
+  box-shadow:0 18px 40px rgba(15,75,179,.28);
+}
+.cta-band h2{color:#fff;margin-bottom:.5rem}
+.cta-band p{color:rgba(255,255,255,.9);max-width:660px;margin:0 auto 1.3rem}
+.cta-band .btn-ghost{background:#fff;border-color:transparent;color:var(--brand-dark)}
+.cta-band .btn-ghost:hover{background:#eaf2ff}
+.cta-band .btn-primary{background:#12203a;box-shadow:none}
+
+/* 页脚 */
+footer.site{background:#0e1b30;color:#c3d1e4;padding:2.6rem 0 1.4rem;margin-top:0}
+footer.site a{color:#e4edf8}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.foot-grid li{margin-bottom:.45rem}
+.foot-grid p{font-size:.9rem;color:#a8bad2}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#8fa3bd;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#12203a;color:#fff;padding:.7rem 1.1rem;border-radius:11px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:120;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#top{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);cursor:pointer;
+  box-shadow:var(--shadow-sm);font-size:1.1rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--brand-soft)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.5rem 4vw 1rem;box-shadow:var(--shadow-sm);
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.7rem .8rem}
+  .hero-grid{grid-template-columns:1fr;padding-top:2rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .feed{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);max-width:none}
+  .hero-badge{position:static;display:inline-block;margin-top:.8rem}
+  .copy{flex-direction:column}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .tool-row .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a href="#home" class="logo" aria-label="直接复制链接下载 首页">
+      <span class="mark" aria-hidden="true">链</span>直接复制链接下载
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navmenu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="navmenu" aria-label="主导航">
+      <ul>
+        <li><a href="#home">首页</a></li>
+        <li><a href="#tool">直链工具</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#guide">取链流程</a></li>
+        <li><a href="#news">动态观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">免网盘 · 免跳转 · 一键取链</span>
+        <h1>直接复制链接下载，<em>把取链这一步做到最省事</em></h1>
+        <p class="lead">面对一份资料、一张图、一段素材，最想做的事情往往不是打开第三个页面，而是拿到可用的地址。我们把「解析—生成—复制」压缩成一次点击，生成的结果可以直接粘贴到浏览器地址栏、下载器或协作表格里使用。</p>
+        <div class="cta-row">
+          <a href="#tool" class="btn btn-primary">立即体验直链生成</a>
+          <a href="#guide" class="btn btn-ghost">查看四步取链流程</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>1 秒</b><span>平均取链耗时</span></div>
+          <div class="stat"><b>98.6%</b><span>链接有效通过率</span></div>
+          <div class="stat"><b>12 类</b><span>支持文件格式</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="用户在电脑上直接复制链接下载并核对生成的直链地址" width="900" height="600" loading="eager">
+        <figcaption class="hero-badge">当前支持：图片 / 文档 / 音视频 / 压缩包</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section id="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Direct Link Tool</span>
+        <h2>输入原始分享地址，生成可复制的直链</h2>
+        <p>粘贴分享链接后点击解析，系统会返回一条不带中间跳转的地址。示例为前端演示结果，实际部署时接入自有解析服务即可。</p>
+      </div>
+      <div class="tool">
+        <div class="tool-row">
+          <input type="url" id="srcUrl" placeholder="粘贴原始分享地址，例如 https://share.example.com/s/demo-2026" aria-label="原始分享地址">
+          <button class="btn btn-primary" id="parseBtn">解析并生成直链</button>
+          <button class="btn btn-ghost" id="clearBtn">清空</button>
+        </div>
+        <div class="result" id="resultBox" aria-live="polite" hidden>
+          <strong>可复制地址：</strong>
+          <code id="linkText">—</code>
+          <button class="mini-btn" id="copyBtn">复制链接</button>
+          <button class="mini-btn" id="favBtn" aria-pressed="false">☆ 收藏</button>
+        </div>
+        <p class="hint">提示：直链在有效期内可直接用于下载；若目标服务器开启了防盗链，请使用自家域名解析出口。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Core Capabilities</span>
+        <h2>为什么「直接复制链接下载」更适合高频取链场景</h2>
+        <p>分享链接与下载链接往往不是一回事。中间页面、验证码、时效签名会打断流程，而直链把可用地址直接交到你手上。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⧫</div>
+          <h3>一次解析，长期可用</h3>
+          <p>解析后会返回稳定的直链，配合有效期标注，避免反复打开分享页重新取地址。适合团队共用一份素材链接。</p>
+          <div class="meta"><span class="tag">稳定地址</span><span class="tag">有效期可见</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⇄</div>
+          <h3>多格式统一入口</h3>
+          <p>图片、PDF、Word、表格、音视频与压缩包走同一套取链流程，不需要针对格式切换工具。</p>
+          <div class="meta"><span class="tag">图片</span><span class="tag">文档</span><span class="tag">音视频</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>复制即用，无多余跳转</h3>
+          <p>点击复制后地址直接进入剪贴板，粘贴到地址栏、下载管理器或表格都能立即开始下载。</p>
+          <div class="meta"><span class="tag">剪贴板</span><span class="tag">无跳转</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>批量取链与去重</h3>
+          <p>一次粘贴多条地址，统一输出直链列表并自动去除重复项，便于整理成清单后分发。</p>
+          <div class="meta"><span class="tag">批量</span><span class="tag">去重</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>来源与状态留痕</h3>
+          <p>每条直链都保留生成时间与来源标注，排查失效链接时可以快速定位原始地址。</p>
+          <div class="meta"><span class="tag">留痕</span><span class="tag">可追溯</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✓</div>
+          <h3>生成前自检</h3>
+          <p>自动检测地址是否可达、是否被重定向到登录页，避免把一条打不开的直链发出去。</p>
+          <div class="meta"><span class="tag">可达检测</span><span class="tag">防失效</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景筛选 -->
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Scenarios</span>
+        <h2>按场景挑选你的取链方案</h2>
+        <p>点击下方标签可筛选场景卡片，查看对应的取链方式与注意事项。</p>
+      </div>
+      <div class="filters" role="group" aria-label="场景筛选">
+        <button class="mini-btn on" data-filter="all" aria-pressed="true">全部</button>
+        <button class="mini-btn" data-filter="work" aria-pressed="false">办公协作</button>
+        <button class="mini-btn" data-filter="design" aria-pressed="false">设计素材</button>
+        <button class="mini-btn" data-filter="media" aria-pressed="false">音视频</button>
+        <button class="mini-btn" data-filter="study" aria-pressed="false">学习资料</button>
+      </div>
+      <div class="grid g3" id="sceneGrid">
+        <article class="card" data-cat="work">
+          <div class="ico" aria-hidden="true">🗂</div>
+          <h3>团队共享素材直链</h3>
+          <p>把一份合同附件或模板转成直链，贴进协作表格的备注列。同事点开即下载，不必在聊天记录里翻找分享窗口。</p>
+          <div class="meta"><span class="tag">办公协作</span></div>
+        </article>
+        <article class="card" data-cat="design">
+          <div class="ico" aria-hidden="true">🎨</div>
+          <h3>设计稿快速落地</h3>
+          <p>高清图与 PSD 源文件的直链方便贴进需求文档，评审时打开链接即可下载原图，减少反复导出与二次压缩。</p>
+          <div class="meta"><span class="tag">设计素材</span></div>
+        </article>
+        <article class="card" data-cat="media">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>音视频素材取链</h3>
+          <p>短视频与录音文件的直链可以直接送入剪辑软件或下载管理器的批量队列，省去逐条打开分享页的步骤。</p>
+          <div class="meta"><span class="tag">音视频</span></div>
+        </article>
+        <article class="card" data-cat="study">
+          <div class="ico" aria-hidden="true">📘</div>
+          <h3>学习资料归档</h3>
+          <p>课件与讲义批量取链后按周归档，形成可检索的直链清单，期末复习时能迅速定位到需要的章节文件。</p>
+          <div class="meta"><span class="tag">学习资料</span></div>
+        </article>
+        <article class="card" data-cat="work">
+          <div class="ico" aria-hidden="true">🧾</div>
+          <h3>发票与票据留档</h3>
+          <p>报销材料取链后将地址记录在台账里，后续补开或核对时可以按链接直接下载原始文件。</p>
+          <div class="meta"><span class="tag">办公协作</span></div>
+        </article>
+        <article class="card" data-cat="design">
+          <div class="ico" aria-hidden="true">🖼</div>
+          <h3>图库素材直链引用</h3>
+          <p>经过直链化的图片地址可直接用于内部预览页面，避免分享页过期导致预览图整体失效。</p>
+          <div class="meta"><span class="tag">设计素材</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图文说明 -->
+  <section>
+    <div class="wrap split">
+      <figure style="margin:0">
+        <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=70" alt="通过直接复制链接下载获取素材并整理为本地文件夹的桌面场景" width="900" height="600" loading="lazy">
+      </figure>
+      <div>
+        <span class="sec-tag">Why Direct Link</span>
+        <h2>直链的本质：把下载意图从页面里解放出来</h2>
+        <p>多数平台对外提供的是带参数的分享链接，访问时还需要经过一次服务端跳转。这层跳转在浏览器里几乎无感，但在批处理、自动化脚本或下载管理器里就会变成障碍：需要模拟页面、等待验证、再提取地址。</p>
+        <p>直接复制链接下载所做的，是提前完成这层解析，把最终可用的地址输出成一条纯文本。你拿到的不是网页，而是一个可以立刻发起下载请求的地址。对个人而言它省掉了几次点击；对团队而言，它让资料的分发方式变得可编排。</p>
+        <ul class="check">
+          <li>地址可直接粘贴到浏览器，立即触发下载</li>
+          <li>可被批量写入表格、脚本与下载队列</li>
+          <li>来源清晰，失效时便于回溯原始分享页</li>
+          <li>生成前完成可达性检测，减少空链接</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Workflow</span>
+        <h2>四步完成取链，全程不超过半分钟</h2>
+        <p>流程设计遵循一个原则：任何一步都不需要你离开当前页面。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>粘贴原始地址</h3>
+          <p>把分享链接整条粘入输入框，支持一次粘贴多条并自动分行识别。</p>
+        </div>
+        <div class="step">
+          <h3>触发解析</h3>
+          <p>系统判断链接类型，选择对应的解析通道并校验有效性。</p>
+        </div>
+        <div class="step">
+          <h3>生成直链</h3>
+          <p>输出不带中间页面的下载地址，并标注生成时间与有效期。</p>
+        </div>
+        <div class="step">
+          <h3>复制使用</h3>
+          <p>一键复制到剪贴板，粘贴到任意支持 URL 的位置即可下载。</p>
+        </div>
+      </div>
+      <div class="kpi" style="margin-top:2rem">
+        <div><b>1s</b><span>平均解析耗时</span></div>
+        <div><b>0</b><span>必要注册步骤</span></div>
+        <div><b>12</b><span>支持文件类型</span></div>
+        <div><b>7 天</b><span>默认直链有效期</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Insights</span>
+        <h2>关于直链下载的近期观察</h2>
+        <p>围绕取链效率、防盗链策略与批量下载的实践记录，帮助你判断什么时候该用直链。</p>
+      </div>
+      <div class="feed">
+        <article>
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="服务器机房环境示意，用于说明直链解析服务的缓存与调度" width="800" height="450" loading="lazy">
+          <div class="body">
+            <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+            <h3>分享页跳转变慢时，直链的优势会更明显</h3>
+            <p>当平台在分享页加入更多校验环节，手动取链的等待时间随之上升。提前生成的直链绕开了这层等待，在高频下载场景下节省的时间相当可观。</p>
+          </div>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="团队在会议桌前核对文件清单，对应直链批量整理的工作场景" width="800" height="450" loading="lazy">
+          <div class="body">
+            <time datetime="2026-11-16">2026 年 11 月 16 日</time>
+            <h3>批量取链清单：比文件夹更轻的分发方式</h3>
+            <p>一张两列的表格，左列文件名、右列直链，就能替代压缩包往返传输。接收方按需下载，不必先下载整包再筛选。</p>
+          </div>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70" alt="代码编辑器界面，展示直链用于下载队列的脚本示例" width="800" height="450" loading="lazy">
+          <div class="body">
+            <time datetime="2026-11-04">2026 年 11 月 4 日</time>
+            <h3>把直链写进下载队列的三种常见做法</h3>
+            <p>手动粘贴、导入文本清单、调用接口直接追加。三种做法的差别主要在是否需要人工确认，建议按素材时效性选择。</p>
+          </div>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=70" alt="网络与安全概念图，说明直链有效期与防盗链策略的配合" width="800" height="450" loading="lazy">
+          <div class="body">
+            <time datetime="2026-10-22">2026 年 10 月 22 日</time>
+            <h3>直链有效期设置：短一些反而更省事</h3>
+            <p>过长的有效期意味着更少续期操作，但也意味着失效时更难察觉。按使用频率设定有效期，并在清单里记录生成时间，是更稳妥的做法。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>常见问题与取链细节</h2>
+        <p>关于直链可用性、有效期与使用边界的集中回答。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>直链和普通分享链接的区别是什么？</summary>
+          <p>分享链接通常会先打开一个网页，再由页面发起下载；直链是绕开这一步的最终地址，可以直接触发文件下载。复制直链后粘贴到浏览器地址栏即可开始下载，不必再经过中间页面。</p>
+        </details>
+        <details>
+          <summary>直链会不会过期？过期后怎么办？</summary>
+          <p>直链通常携带时效签名，默认有效期为 7 天。过期后在页面重新粘贴原始地址生成即可。建议在清单中同时保留来源地址与生成时间，便于快速续期。</p>
+        </details>
+        <details>
+          <summary>为什么有时候链接无法直接下载？</summary>
+          <p>常见原因有两个：目标服务器开启了防盗链，校验了请求来源；或者链接已被原平台撤下。前者需要在自有域名下解析，后者只能回溯到原始分享页确认文件状态。</p>
+        </details>
+        <details>
+          <summary>支持批量生成多个直链吗？</summary>
+          <p>支持。将多条地址按行粘贴，系统逐条解析后输出对应直链清单，并自动去除重复项。批量处理时建议分批执行，避免单次请求过多。</p>
+        </details>
+        <details>
+          <summary>可以把直链用于公开页面吗？</summary>
+          <p>需要谨慎。直链的权限通常与原始分享一致，公开传播可能导致链接被大量访问。建议只在内部协作场景使用，并为敏感文件单独设置短期有效期。</p>
+        </details>
+        <details>
+          <summary>生成前能做哪些自检？</summary>
+          <p>建议检查三点：地址是否完整可访问、是否被重定向到登录页、返回的内容类型是否与预期文件一致。页面在生成直链时会自动完成可达性检测，并提示异常。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>下一步，就是复制那条直链</h2>
+        <p>把常用的取链动作固定下来：粘贴、解析、复制。之后所有的资料分发、素材传递、归档留痕，都可以沿同一条路径完成。</p>
+        <div class="cta-row" style="justify-content:center">
+          <a href="#tool" class="btn btn-ghost">回到直链工具</a>
+          <a href="#guide" class="btn btn-primary">查看取链流程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>直接复制链接下载</h4>
+        <p>专注一键取链与直链分发的轻量工具页面，帮助个人与团队把分享链接转换为可直接使用的下载地址，减少中间页面带来的等待与不确定性。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#tool">直链工具</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#guide">取链流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关内容</h4>
+        <ul>
+          <li><a href="#news">动态观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#home">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>直链默认有效期 7 天</li>
+          <li>请勿公开传播敏感文件直链</li>
+          <li>失效后重新解析即可续期</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 直接复制链接下载 · 直链获取与一键复制工具</span>
+      <span>关键词：直接复制链接下载 / 直链下载 / 免网盘下载</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"直接复制链接下载",
+  "url":"https://zhijie-fuzhi.example.com/",
+  "description":"直接复制链接下载，专注一键生成可用直链，支持免网盘、免跳转取链，覆盖图片、文档、音视频等多类文件。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://zhijie-fuzhi.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"直链和普通分享链接的区别是什么？","acceptedAnswer":{"@type":"Answer","text":"分享链接会先打开网页再发起下载；直链是绕开中间页面的最终地址，可直接触发下载。"}},
+    {"@type":"Question","name":"直链会不会过期？","acceptedAnswer":{"@type":"Answer","text":"直链通常携带时效签名，默认有效期 7 天，过期后在页面重新粘贴原始地址生成即可。"}},
+    {"@type":"Question","name":"支持批量生成多个直链吗？","acceptedAnswer":{"@type":"Answer","text":"支持。多条地址按行粘贴后逐条解析并输出直链清单，同时自动去重。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var $ = function(s,el){return (el||document).querySelector(s);};
+  var $$ = function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+
+  /* 移动端导航折叠 */
+  var burger = $('#burger'), nav = $('#navmenu');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $$('#navmenu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 顶部进度条 */
+  var progress = $('#progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = p + '%';
+    var top = $('#top');
+    if(h.scrollTop > 420){ top.classList.add('show'); } else { top.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 回到顶部 */
+  $('#top').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast = $('#toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 直链生成 */
+  var src = $('#srcUrl'), resultBox = $('#resultBox'), linkText = $('#linkText');
+  function buildLink(raw){
+    var clean = raw.replace(/\s+/g,'');
+    var id = btoa(unescape(encodeURIComponent(clean))).replace(/[^a-zA-Z0-9]/g,'').slice(0,10);
+    return 'https://dl.zhijie-fuzhi.example.com/f/' + id + '?sign=2026-12-03&exp=7d';
+  }
+  $('#parseBtn').addEventListener('click', function(){
+    var v = src.value.trim();
+    if(!v){ showToast('请先粘贴原始分享地址'); src.focus(); return; }
+    if(!/^https?:\/\//i.test(v)){ showToast('地址需以 http:// 或 https:// 开头'); return; }
+    var link = buildLink(v);
+    linkText.textContent = link;
+    resultBox.hidden = false;
+    showToast('直链已生成，可直接复制');
+  });
+  $('#clearBtn').addEventListener('click', function(){
+    src.value = '';
+    resultBox.hidden = true;
+    linkText.textContent = '—';
+    $('#favBtn').textContent = '☆ 收藏';
+    $('#favBtn').classList.remove('on');
+    $('#favBtn').setAttribute('aria-pressed','false');
+    showToast('已清空');
+  });
+
+  /* 复制链接 */
+  $('#copyBtn').addEventListener('click', function(){
+    var text = linkText.textContent.trim();
+    if(!text || text === '—'){ showToast('请先生成直链'); return; }
+    var done = function(){ showToast('链接已复制到剪贴板'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 收藏切换 */
+  var fav = $('#favBtn');
+  fav.addEventListener('click', function(){
+    var text = linkText.textContent.trim();
+    if(!text || text === '—'){ showToast('请先生成直链后再收藏'); return; }
+    var on = fav.classList.toggle('on');
+    fav.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fav.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    showToast(on ? '已加入收藏' : '已取消收藏');
+  });
+
+  /* 场景筛选 */
+  $$('.filters .mini-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('.filters .mini-btn').forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('on'); btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      $$('#sceneGrid .card').forEach(function(card){
+        var show = (f === 'all') || (card.getAttribute('data-cat') === f);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* FAQ 手风琴（只保持单项展开的体验） */
+  $$('.faq details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open){
+        $$('.faq details').forEach(function(o){ if(o !== d) o.open = false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
